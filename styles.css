@@ -18,6 +18,49 @@ body {
     background-color: var(--bg-dark-color);
 }
 
+.work-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background-color: #2a2a2a;
+    border-bottom: 1px solid var(--gray-color);
+    color: var(--white-color);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.work-status:hover {
+    background-color: #242424;
+}
+
+.work-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.work-status.is-open .work-status-dot {
+    background-color: #2ecc71;
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+    animation: work-status-pulse 2s infinite;
+}
+
+.work-status.is-closed .work-status-dot {
+    background-color: #e74c3c;
+}
+
+.work-status-detail {
+    color: var(--light-gray-color);
+}
+
+@keyframes work-status-pulse {
+    70% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
 header nav {
     background-color: var(--bg-dark-color);
     padding: 10px;
@@ -516,6 +559,43 @@ header nav .order-button:hover {
 
 .info-box a:hover {
     text-decoration: underline;
+}
+
+.working-hours {
+    border-top: 4px solid var(--blue-color);
+}
+
+.working-hours h3 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hours-days {
+    font-size: 1.3rem;
+    color: var(--light-gray-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hours-time {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--white-color);
+    line-height: 1.2;
+    margin: 5px 0 10px;
+}
+
+.working-hours .hours-note {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background-color: var(--blue-color);
+    color: var(--white-color);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 /* Mobile Styles */

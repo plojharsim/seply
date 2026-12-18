@@ -8,6 +8,22 @@ document.getElementById("year").textContent = new Date().getFullYear();
 /* Status pracovní doby v hlavičce (pracovní dny 8:00–17:00, čas Europe/Prague) */
 const WORK_HOURS = { open: 8, close: 17 };
 const FIXED_HOLIDAYS = ["1-1", "5-1", "8-5", "5-7", "6-7", "28-9", "28-10", "17-11", "24-12", "25-12", "26-12"]; // den-měsíc
+
+/* Dovolená: od–do včetně (rok, měsíc, den). Po skončení se upozornění samo přestane zobrazovat. */
+const VACATION = {
+    enabled: true,
+    from: [2026, 12, 19],
+    to: [2027, 1, 3],
+    text: "Od 19. 12. 2026 do 3. 1. 2027 mám dovolenou. Objednávky vyřídím po návratu."
+};
+
+function isOnVacation(date) {
+    if (!VACATION.enabled) return false;
+    const from = Date.UTC(VACATION.from[0], VACATION.from[1] - 1, VACATION.from[2]);
+    const to = Date.UTC(VACATION.to[0], VACATION.to[1] - 1, VACATION.to[2]);
+    return date.getTime() >= from && date.getTime() <= to;
+}
+
 const OPEN_DAY_LABELS = ["v neděli", "v pondělí", "v úterý", "ve středu", "ve čtvrtek", "v pátek", "v sobotu"];
 
 function easterSunday(year) {
@@ -24,6 +40,7 @@ function easterSunday(year) {
 function isWorkingDay(date) { // date = UTC půlnoc dne v pražském kalendáři
     const weekday = date.getUTCDay();
     if (weekday === 0 || weekday === 6) return false;
+    if (isOnVacation(date)) return false;
     const y = date.getUTCFullYear();
     if (FIXED_HOLIDAYS.includes(date.getUTCDate() + "-" + (date.getUTCMonth() + 1))) return false;
     const easter = easterSunday(y).getTime();
@@ -55,7 +72,10 @@ function getWorkStatus() {
     } else {
         do { next.setUTCDate(next.getUTCDate() + 1); offset++; } while (!isWorkingDay(next));
     }
-    const when = offset === 0 ? "dnes" : offset === 1 ? "zítra" : OPEN_DAY_LABELS[next.getUTCDay()];
+    const when = offset === 0 ? "dnes"
+        : offset === 1 ? "zítra"
+        : offset < 7 ? OPEN_DAY_LABELS[next.getUTCDay()]
+        : next.getUTCDate() + ". " + (next.getUTCMonth() + 1) + ".";
     return { open: false, text: "Právě nepracuji", detail: "začínám " + when + " v " + WORK_HOURS.open + ":00" };
 }
 
@@ -76,3 +96,20 @@ function renderWorkStatus() {
 
 renderWorkStatus();
 setInterval(renderWorkStatus, 60 * 1000);
+
+function renderVacationNotice() {
+    if (!VACATION.enabled) return;
+    const today = pragueNow().date;
+    const to = Date.UTC(VACATION.to[0], VACATION.to[1] - 1, VACATION.to[2]);
+    if (today.getTime() > to) return; // dovolená už skončila
+
+    const pageHeader = document.querySelector("header");
+    if (!pageHeader || !pageHeader.parentNode) return;
+
+    const notice = document.createElement("section");
+    notice.className = "vacation-notice";
+    notice.innerHTML = "<strong>Upozornění:</strong> " + VACATION.text;
+    pageHeader.parentNode.insertBefore(notice, pageHeader);
+}
+
+renderVacationNotice();

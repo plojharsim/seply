@@ -21,7 +21,9 @@
     <header>
         <nav>
             <div style="display: flex; align-items: center;">
-                <a href="/" class="logo">Seply.cz</a>
+                <a href="/" class="logo">
+                  <img src="logo.png" alt="Seply.cz">
+                </a>
                 <div class="menu-toggle" onclick="toggleMenu()">☰</div>
             </div>
             <ul id="nav-list">
@@ -33,13 +35,102 @@
             <a href="objednavka" class="order-button">Objednávka</a>
         </nav>
     </header>
-    <section class="reservation-form">
-        <h1>Objednávka</h1>
-        <br>
-        <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0enrn2BJfiKVBOwxh4PASWhW7ByIPB3xS5EnqvYxzfRSOmX-cTEh2IwgN3ZTXvtzFCchRSGrwZ?gv=true" style="border: 0; background: white; filter: invert(1) hue-rotate(180deg)" width="140%" height="800" frameborder="0"></iframe>
+    <section class="order">
+        <div class="order-container">
+            <h1>Objednávka</h1>
+            <p class="order-intro">Vyplňte, s čím potřebujete pomoct. Ozvu se vám a domluvíme termín.</p>
+
+            <form id="order-form" novalidate>
+                <fieldset>
+                    <legend>Co potřebujete?</legend>
+                    <div class="choices">
+                        <label class="choice"><input type="radio" name="service" value="uvedeni" required><span>Uvedení do provozu</span></label>
+                        <label class="choice"><input type="radio" name="service" value="prohlidka"><span>Servisní prohlídka</span></label>
+                        <label class="choice"><input type="radio" name="service" value="oprava"><span>Oprava závady</span></label>
+                        <label class="choice"><input type="radio" name="service" value="montaz"><span>Montáž / výměna</span></label>
+                        <label class="choice choice-wide"><input type="radio" name="service" value="nevim"><span>Nevím, potřebuji poradit</span></label>
+                    </div>
+                    <div class="form-row">
+                        <label class="field">Typ spotřebiče
+                            <select name="appliance">
+                                <option value="nevim">Nevím</option>
+                                <option value="kondenzacni">Plynový kondenzační kotel</option>
+                                <option value="atmosfericky">Plynový atmosférický kotel</option>
+                                <option value="ohrivac">Plynový ohřívač vody</option>
+                                <option value="elektrokotel">Elektrokotel</option>
+                                <option value="g2">Spotřebič G2 nad 50 kW</option>
+                                <option value="jiny">Jiný</option>
+                            </select>
+                        </label>
+                        <label class="field">Značka
+                            <select name="brand">
+                                <option>Nevím</option>
+                                <option>Protherm</option>
+                                <option>Vaillant</option>
+                                <option>Immergas</option>
+                                <option>Enbra</option>
+                                <option>Baxi</option>
+                                <option>Wolf</option>
+                                <option>Quantum</option>
+                                <option>Jiná</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field"><span>Popis problému nebo poznámka <small id="message-hint">(nepovinné)</small></span>
+                        <textarea name="message" rows="4" maxlength="2000" placeholder="Např. kotel netopí, na displeji svítí chyba F28…"></textarea>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Kontaktní údaje</legend>
+                    <div class="form-row">
+                        <label class="field">Jméno
+                            <input type="text" name="firstName" autocomplete="given-name" maxlength="50" required>
+                        </label>
+                        <label class="field">Příjmení
+                            <input type="text" name="lastName" autocomplete="family-name" maxlength="50" required>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label class="field">Telefon
+                            <input type="tel" name="phone" autocomplete="tel" maxlength="20" pattern="\+?[0-9 ]{9,19}" required>
+                        </label>
+                        <label class="field">E-mail
+                            <input type="email" name="email" autocomplete="email" maxlength="100" required>
+                        </label>
+                    </div>
+                    <label class="field">Ulice a číslo popisné
+                        <input type="text" name="street" autocomplete="street-address" maxlength="100" required>
+                    </label>
+                    <div class="form-row">
+                        <label class="field">Město / obec
+                            <input type="text" name="city" autocomplete="address-level2" maxlength="60" required>
+                        </label>
+                        <label class="field">PSČ
+                            <input type="text" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[0-9]{3} ?[0-9]{2}" required>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="hp-field" aria-hidden="true">
+                    <label>Toto pole nevyplňujte <input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label>
+                </div>
+
+                <p class="order-gdpr">Odesláním berete na vědomí <a href="gdpr">zpracování osobních údajů</a> za účelem vyřízení objednávky.</p>
+                <button type="submit">Odeslat objednávku</button>
+                <p id="order-status" class="order-status" role="alert"></p>
+            </form>
+
+            <div id="order-success" class="order-success" hidden>
+                <h2>Děkuji, objednávka je odeslaná!</h2>
+                <p>Potvrzení jsem vám poslal na e-mail. Ozvu se vám a domluvíme termín.</p>
+            </div>
+        </div>
+    </section>
 <footer>
     <p>&copy; <span id="year"></span> Seply.cz | <a href="gdpr">GDPR</a> | Made by <a href="https://plojharsim.cz" target="_blank">plojharsim</a></p>
 </footer>
 <script src="script.js"></script>
+<script src="order.js"></script>
 </body>
 </html>
